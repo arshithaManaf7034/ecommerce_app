@@ -2,6 +2,9 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from .models import Product, Cart, CartItem
 from .models import Product
+from rest_framework import viewsets
+from .serializers import ProductSerializer, OrderSerializer
+from .models import Order
 
 
 @login_required
