@@ -61,3 +61,12 @@ def remove_from_cart(request, item_id):
 def product_list(request):
     products = Product.objects.all()
     return render(request, 'cart/product_list.html', {'products': products})
+
+class ProductViewSet(viewsets.ModelViewSet):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+
+
+class OrderViewSet(viewsets.ModelViewSet):
+    queryset = Order.objects.all()
+    serializer_class = OrderSerializer
